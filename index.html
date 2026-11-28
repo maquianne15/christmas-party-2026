@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Year-End Christmas Party 2026 | Invitation & RSVP</title>
+
+  <!-- Link Preview (Open Graph) -->
+  <meta property="og:title" content="You are invited to our Year-End Christmas Party! 🎄✨" />
+  <meta property="og:description" content="December 18, 2026 • 5:00 PM • Baesa Industrial – Conference Room. RSVP until December 04, 2026." />
+  <meta property="og:image" content="hero-bg.png" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream: #FAF7F2;
+      --warm-white: #FFFDF9;
+      --pine: #163020;
+      --pine-dark: #0F2217;
+      --crimson: #8B1E24;
+      --crimson-hover: #70161B;
+      --gold: #C59B48;
+      --gold-light: #E2C57E;
+      --ink: #2C2A29;
+      --muted: #6A635D;
+      --border: #E6DFD5;
+      --shadow: 0 12px 35px rgba(22, 48, 32, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Music Toggle Button */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(22, 48, 32, 0.9);
+      color: #fff;
+      border: 1px solid rgba(197, 155, 72, 0.6);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .music-btn:hover {
+      transform: translateY(-2px);
+      background: var(--pine-dark);
+    }
+
+    /* Opening Pre-screen */
+    .opening-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #1F422D 0%, #0E1F15 100%);
+      color: #fff;
+      text-align: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .opening-overlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .opening-card {
+      max-width: 520px;
+      padding: 44px 30px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(226, 197, 126, 0.35);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .opening-badge {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .opening-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .opening-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .opening-sub {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    .main-hidden {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .main-visible {
+      opacity: 1;
+    }
+
+    /* Containers & Sections */
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .narrow-container {
+      max-width: 720px;
+    }
+
+    .section {
+      padding: 76px 0;
+    }
+
+    .cream-bg {
+      background-color: var(--cream);
+    }
+
+    .warm-white-bg {
+      background-color: var(--warm-white);
+    }
+
+    .pine-bg {
+      background: linear-gradient(160deg, var(--pine) 0%, var(--pine-dark) 100%);
+      color: #fff;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .mt-24 {
+      margin-top: 24px;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .light-gold {
+      color: var(--gold-light);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 600;
+      color: var(--pine);
+      line-height: 1.15;
+    }
+
+    .white-text {
+      color: #fff;
+    }
+
+    .sub-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .gold-divider {
+      width: 56px;
+      height: 2px;
+      background: var(--gold);
+      margin: 18px auto 24px;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .light-text {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Hero Section (Slide 1) */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 80px 20px;
+      background: url('hero-bg.png') center/cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10, 22, 15, 0.55) 0%,
+        rgba(10, 22, 15, 0.65) 55%,
+        rgba(10, 22, 15, 0.78) 100%
+      );
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .hero-hashtag {
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      margin-bottom: 10px;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-details-box {
+      display: inline-block;
+      padding: 18px 28px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(6px);
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .hero-details-box p + p {
+      margin-top: 6px;
+    }
+
+    .hero-closing {
+      max-width: 540px;
+      margin: 0 auto 28px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Buttons */
+    .btn-gold,
+    .btn-crimson,
+    .btn-outline-white {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1A140B;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(197, 155, 72, 0.35);
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .btn-crimson:hover {
+      background: var(--crimson-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-white {
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      color: #fff;
+      background: transparent;
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Team Photo & Program Frame */
+    .photo-frame,
+    .program-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      padding: 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .photo-frame img,
+    .program-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .program-frame {
+      cursor: zoom-in;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .tap-hint {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 460px;
+      margin: 26px auto 28px;
+    }
+
+    .count-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(226, 197, 126, 0.35);
+      border-radius: 14px;
+      padding: 16px 8px;
+    }
+
+    .count-box span {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 5vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gold-light);
+    }
+
+    .count-box small {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .venue-card {
+      margin-top: 28px;
+      padding: 28px 22px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .venue-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .venue-address {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 20px;
+    }
+
+    /* Attire Color Circles */
+    .palette-row {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin: 28px 0;
+    }
+
+    .swatch-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+      border: 3px solid #fff;
+      transition: transform 0.2s ease;
+    }
+
+    .swatch-circle:hover {
+      transform: scale(1.08);
+    }
+
+    .swatch-red { background: #B21E28; }
+    .swatch-green { background: #1E5631; }
+    .swatch-white {
+      background: #FFFFFF;
+      border-color: #DFD8CE;
+    }
+
+    .swatch-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Gift Guide Card */
+    .card-panel {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 44px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Reminders & FAQs */
+    .reminders-list {
+      list-style: none;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 40px;
+    }
+
+    .reminders-list li {
+      position: relative;
+      padding-left: 28px;
+      color: var(--ink);
+    }
+
+    .reminders-list li + li {
+      margin-top: 12px;
+    }
+
+    .reminders-list li::before {
+      content: '🎄';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 0.95rem;
+    }
+
+    .faq-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      color: var(--pine);
+      margin-bottom: 20px;
+    }
+
+    .faq-item {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+
+    .faq-item summary {
+      font-weight: 600;
+      color: var(--pine);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item summary::after {
+      content: '+';
+      font-size: 1.2rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+
+    .faq-item p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* RSVP Card */
+    .rsvp-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 44px 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .rsvp-deadline {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid #DCD4C8;
+      background: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--pine);
+      box-shadow: 0 0 0 3px rgba(22, 48, 32, 0.12);
+    }
+
+    .attendance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .choice-card {
+      cursor: pointer;
+    }
+
+    .choice-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .choice-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 22px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #DCD4C8;
+      background: #fff;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .choice-icon {
+      font-size: 1.4rem;
+    }
+
+    .choice-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .choice-card input:checked + .choice-box {
+      border-color: var(--pine);
+      background: rgba(22, 48, 32, 0.05);
+      box-shadow: 0 0 0 2px rgba(22, 48, 32, 0.15);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--pine);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--pine-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .form-error {
+      color: var(--crimson);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .rsvp-success {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .success-icon {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+
+    .rsvp-success h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      color: var(--pine);
+      margin-bottom: 8px;
+    }
+
+    .rsvp-success p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--crimson);
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2.4rem;
+      cursor: pointer;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 28px 20px;
+      background: var(--pine-dark);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 560px) {
+      .rsvp-card {
+        padding: 32px 20px;
+      }
+      .attendance-grid {
+        grid-template-columns: 1fr;
+      }
+      .countdown-grid {
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Snowfall Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none">
+    <source src="christmas-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Music Toggle -->
+  <button id="music-toggle" class="music-btn hidden" type="button" aria-label="Toggle background music" title="Toggle Christmas Music">
+    <span id="music-icon">🔇</span>
+    <span id="music-label">Music Off</span>
+  </button>
+
+  <!-- PRE-SCREEN OPENING OVERLAY -->
+  <div id="opening-overlay" class="opening-overlay">
+    <div class="opening-card">
+      <div class="opening-badge">🎄✨</div>
+      <p class="opening-eyebrow">SEASON'S GREETINGS</p>
+      <h1 class="opening-title">You are invited to our Year-End Christmas Party! 🎄✨</h1>
+      <p class="opening-sub">Baesa Industrial • December 18, 2026</p>
+      <button id="open-invite-btn" class="btn-gold" type="button">
+        Open Invitation
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN INVITATION CONTENT -->
+  <main id="main-content" class="main-hidden">
+
+    <!-- SLIDE 1: HERO -->
+    <section class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="hero-inner container">
+        <p class="hero-hashtag">#Together we celebrate, Together we shine</p>
+        <p class="hero-kicker">🎄 YOU'RE INVITED 🎄</p>
+        <p class="hero-lead">Join us as we celebrate the most wonderful time of the year!</p>
+        <h2 class="hero-title">CHRISTMAS PARTY 2026</h2>
+
+        <div class="hero-details-box">
+          <p>📅 December 18, 2026</p>
+          <p>🕔 5:00 PM</p>
+          <p>📍 Baesa Industrial – Conference Room</p>
+        </div>
+
+        <p class="hero-closing">
+          We invite you to celebrate, enjoy, and create wonderful memories with us. We can't wait to see you there!
+        </p>
+
+        <a href="#rsvp-section" class="btn-outline-white">RSVP Now</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: CELEBRATING TOGETHER -->
+    <section class="section cream-bg reveal">
+      <div class="container narrow-container text-center">
+        <p class="eyebrow">Celebrating Together</p>
+        <h2 class="section-title">One Team, One Celebration</h2>
+        <div class="gold-divider"></div>
+        <p class="section-copy">
+          Behind every achievement is a team that works together. This Christmas, let's celebrate our hard work, appreciate one another, and enjoy a well-deserved moment of fun and togetherness.
+        </p>
+
+        <div class="photo-frame">
+          <img src="team-photo.png" alt="Our Team Celebrating Christmas Together" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: COUNTDOWN, CALENDAR & VENUE -->
+    <section class="section pine-bg reveal">
+      <div class="container narrow-container text-center">
+        <p class="eyebrow light-gold">Save The Date</p>
+        <h2 class="section-title white-text">December 18, 2026</h2>
+
+        <!-- Live Countdown -->
+        <div id="countdown" class="countdown-grid">
+          <div class="count-box">
+            <span id="days">00</span>
+            <small>Days</small>
+          </div>
+          <div class="count-box">
+            <span id="hours">00</span>
+            <small>Hours</small>
+          </div>
+          <div class="count-box">
+            <span id="minutes">00</span>
+            <small>Minutes</small>
+          </div>
+          <div class="count-box">
+            <span id="seconds">00</span>
+            <small>Seconds</small>
+          </div>
+        </div>
+
+        <a
+          class="btn-gold"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Christmas+Party+2026&dates=20261218T090000Z/20261218T133000Z&details=Year-End+Christmas+Party+2026+%E2%80%93+%23Together+we+celebrate,+Together+we+shine!&location=232+Quirino+Highway,+Barangay+Baesa,+Quezon+City,+Metro+Manila,+Philippines"
+        >
+          📅 Add to Google Calendar
+        </a>
+
+        <p class="section-copy light-text mt-24">
+          We can't wait to celebrate this unforgettable night with you. Join us for an evening filled with fun, laughter, good food, and Christmas cheer!
+        </p>
+
+        <div class="venue-card">
+          <div class="venue-row">
+            <span>🕔 <strong>5:00 PM</strong></span>
+            <span>•</span>
+            <span>Program Starts</span>
+            <span>•</span>
+            <span>Conference Room</span>
+          </div>
+          <p class="venue-address">
+            232 Quirino Highway, Barangay Baesa, Quezon City, Metro Manila, Philippines
+          </p>
+          <a
+            class="btn-outline-white"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.google.com/maps/search/?api=1&query=232+Quirino+Highway,+Barangay+Baesa,+Quezon+City,+Metro+Manila,+Philippines"
+          >
+            📌 GOOGLE MAPS
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: WHAT TO WEAR -->
+    <section class="section cream-bg reveal">
+      <div class="container narrow-container text-center">
+        <p class="eyebrow">What to wear</p>
+        <h2 class="section-title">Guest Attire &amp; Palette</h2>
+        <div class="gold-divider"></div>
+
+        <h3 class="sub-heading">Casual Attire</h3>
+        <p class="section-copy">We would love to see you in your Casual attire.</p>
+
+        <div class="palette-row" aria-label="Dress code color palette: Red, Green, and White">
+          <div class="swatch-item">
+            <span class="swatch-circle swatch-red"></span>
+            <span class="swatch-label">Red</span>
+          </div>
+          <div class="swatch-item">
+            <span class="swatch-circle swatch-green"></span>
+            <span class="swatch-label">Green</span>
+          </div>
+          <div class="swatch-item">
+            <span class="swatch-circle swatch-white"></span>
+            <span class="swatch-label">White</span>
+          </div>
+        </div>
+
+        <p class="section-copy">
+          ✨ We kindly encourage everyone to wear any shade of red, green, or white to match our Christmas theme and make the celebration more festive. 🎄❤️💚🤍
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: GIFT GUIDE -->
+    <section class="section warm-white-bg reveal">
+      <div class="container narrow-container text-center">
+        <div class="card-panel">
+          <p class="eyebrow">With Love &amp; Joy</p>
+          <h2 class="section-title">Gift Guide</h2>
+          <div class="gold-divider"></div>
+          <p class="section-copy">
+            Mr. Oliver will send the Drawn Names registration link in our group chat. Register through the link to see who you're assigned to. Once you know your recipient, check our Google Sheets wishlist for their preferred gifts, shop links, and notes to help you choose the perfect present. 🎁
+          </p>
+          <a
+            class="btn-crimson"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://docs.google.com/spreadsheets/d/1OBdfrOkabOzADLkODZQ6gEzm8qRu_dnON73oRLBrzy0/edit?gid=0#gid=0"
+          >
+            + VIEW WISHLIST + 🎁
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PROGRAM (ORIGINAL IMAGE ONLY) -->
+    <section class="section cream-bg reveal">
+      <div class="container narrow-container text-center">
+        <p class="eyebrow">Evening Flow</p>
+        <h2 class="section-title">Christmas Party Program</h2>
+        <div class="gold-divider"></div>
+        <div class="program-frame">
+          <img
+            id="program-img"
+            src="program.png"
+            alt="Christmas Party 2026 Program Schedule"
+            loading="lazy"
+          />
+        </div>
+        <p class="tap-hint">Tap image to view larger</p>
+      </div>
+    </section>
+
+    <!-- Image Lightbox Modal for Program -->
+    <div id="img-lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Program Poster">
+      <button id="close-lightbox" class="lightbox-close" type="button" aria-label="Close">&times;</button>
+      <img src="program.png" alt="Christmas Party 2026 Program Full View" />
+    </div>
+
+    <!-- SLIDE 7: IMPORTANT DETAILS & FAQs -->
+    <section class="section warm-white-bg reveal">
+      <div class="container narrow-container">
+        <div class="text-center">
+          <p class="eyebrow">Things to Know</p>
+          <h2 class="section-title">Important Details &amp; Reminders 🎄</h2>
+          <div class="gold-divider"></div>
+        </div>
+
+        <ul class="reminders-list">
+          <li>Please arrive on time. The program starts at 5:00 PM.</li>
+          <li>Wear your Christmas party attire in Red, Green, or White.</li>
+          <li>Don't forget to bring your exchange gift.</li>
+          <li>Be ready to participate in games, raffle, and other activities.</li>
+          <li>Please check the wishlist of your assigned recipient before purchasing your exchange gift.</li>
+        </ul>
+
+        <div class="faq-block">
+          <h3 class="faq-heading text-center">FAQs</h3>
+
+          <details class="faq-item" open>
+            <summary>What time does the program start?</summary>
+            <p>The program starts at exactly 5:00 PM.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What should I wear?</summary>
+            <p>Casual attire in Red, Green, or White.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is there an exchange gift?</summary>
+            <p>Yes! Please check your assigned recipient's wishlist before buying your gift.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Will there be games and raffle?</summary>
+            <p>Yes! Get ready for fun games and raffle prizes throughout the program.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Where is the venue?</summary>
+            <p>Baesa Industrial – Conference Room.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: RSVP -->
+    <section id="rsvp-section" class="section cream-bg reveal">
+      <div class="container narrow-container">
+        <div class="rsvp-card">
+          <div class="text-center">
+            <p class="eyebrow">Celebrate with us</p>
+            <h2 class="section-title">RSVP</h2>
+            <p class="rsvp-deadline">Kindly respond until December 04, 2026</p>
+            <div class="gold-divider"></div>
+          </div>
+
+          <form id="rsvp-form" novalidate>
+            <div class="form-group">
+              <label for="fullName" class="field-label">YOUR FULL NAME</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                class="text-input"
+                placeholder="e.g. Juan Dela Cruz"
+                required
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="form-group">
+              <span class="field-label">WILL YOU BE ATTENDING?</span>
+              <div class="attendance-grid">
+                <label class="choice-card">
+                  <input type="radio" name="attendance" value="Joyfully Accepts" required />
+                  <span class="choice-box">
+                    <span class="choice-icon">🥂</span>
+                    <span class="choice-text">Joyfully Accepts</span>
+                  </span>
+                </label>
+
+                <label class="choice-card">
+                  <input type="radio" name="attendance" value="Regretfully Declines" required />
+                  <span class="choice-box">
+                    <span class="choice-icon">💌</span>
+                    <span class="choice-text">Regretfully Declines</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <p id="form-error" class="form-error hidden"></p>
+
+            <button id="submit-btn" type="submit" class="btn-submit">
+              SEND MY RSVP
+            </button>
+          </form>
+
+          <!-- Success State -->
+          <div id="rsvp-success" class="rsvp-success hidden">
+            <div class="success-icon">🎄</div>
+            <h3>Thank you for responding!</h3>
+            <p id="success-summary"></p>
+            <button id="reset-rsvp-btn" type="button" class="btn-link">
+              Submit another response
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>🎄 Christmas Party 2026 • Baesa Industrial • #TogetherWeCelebrateTogetherWeShine</p>
+    </footer>
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. CONFIGURATION
+    // ==========================================
+    const GAS_WEB_APP_URL = 'PASTE_YOUR_GAS_WEB_APP_URL_HERE';
+
+    // ==========================================
+    // 2. OPENING OVERLAY & OPTIONAL MUSIC TOGGLE
+    // ==========================================
+    const openingOverlay = document.getElementById('opening-overlay');
+    const openInviteBtn = document.getElementById('open-invite-btn');
+    const mainContent = document.getElementById('main-content');
+
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    const musicIcon = document.getElementById('music-icon');
+    const musicLabel = document.getElementById('music-label');
+
+    let isPlaying = false;
+
+    function updateMusicUI(playing) {
+      isPlaying = playing;
+      musicIcon.textContent = playing ? '🎵' : '🔇';
+      musicLabel.textContent = playing ? 'Music On' : 'Music Off';
+    }
+
+    function tryPlayMusic() {
+      if (!bgMusic) return;
+      bgMusic.volume = 0.35;
+      bgMusic.play()
+        .then(() => updateMusicUI(true))
+        .catch(() => updateMusicUI(false));
+    }
+
+    openInviteBtn.addEventListener('click', () => {
+      openingOverlay.classList.add('fade-out');
+      mainContent.classList.remove('main-hidden');
+      mainContent.classList.add('main-visible');
+      musicToggle.classList.remove('hidden');
+
+      tryPlayMusic();
+
+      setTimeout(() => {
+        openingOverlay.style.display = 'none';
+      }, 600);
+    });
+
+    musicToggle.addEventListener('click', () => {
+      if (!bgMusic) return;
+      if (isPlaying) {
+        bgMusic.pause();
+        updateMusicUI(false);
+      } else {
+        tryPlayMusic();
+      }
+    });
+
+    bgMusic.addEventListener('error', () => {
+      musicToggle.classList.add('hidden');
+    });
+
+    // ==========================================
+    // 3. SUBTLE SNOWFALL EFFECT
+    // ==========================================
+    (function initSnowfall() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const flakeCount = Math.min(48, Math.floor(width / 24));
+      const flakes = Array.from({ length: flakeCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 1,
+        speedY: Math.random() * 0.65 + 0.35,
+        speedX: Math.random() * 0.4 - 0.2,
+        opacity: Math.random() * 0.45 + 0.25
+      }));
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.speedX;
+
+          if (f.y > height) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width) f.x = 0;
+          if (f.x < 0) f.x = width;
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // ==========================================
+    // 4. LIVE COUNTDOWN TO DEC 18, 2026 5:00 PM PHT
+    // ==========================================
+    const targetDate = new Date('2026-12-18T17:00:00+08:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ==========================================
+    // 5. SCROLL REVEAL & PROGRAM LIGHTBOX
+    // ==========================================
+    const revealObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const programImg = document.getElementById('program-img');
+    const lightbox = document.getElementById('img-lightbox');
+    const closeLightbox = document.getElementById('close-lightbox');
+
+    programImg.addEventListener('click', () => lightbox.classList.remove('hidden'));
+    closeLightbox.addEventListener('click', () => lightbox.classList.add('hidden'));
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) lightbox.classList.add('hidden');
+    });
+
+    // ==========================================
+    // 6. RSVP SUBMISSION TO GOOGLE APPS SCRIPT
+    // ==========================================
+    const rsvpForm = document.getElementById('rsvp-form');
+    const fullNameInput = document.getElementById('fullName');
+    const submitBtn = document.getElementById('submit-btn');
+    const formError = document.getElementById('form-error');
+    const rsvpSuccess = document.getElementById('rsvp-success');
+    const successSummary = document.getElementById('success-summary');
+    const resetRsvpBtn = document.getElementById('reset-rsvp-btn');
+
+    function showError(msg) {
+      formError.textContent = msg;
+      formError.classList.remove('hidden');
+    }
+
+    rsvpForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      formError.classList.add('hidden');
+
+      const fullName = fullNameInput.value.trim();
+      const attendanceNode = rsvpForm.querySelector('input[name="attendance"]:checked');
+      const attendance = attendanceNode ? attendanceNode.value : '';
+
+      if (!fullName) {
+        showError('Please enter your full name.');
+        fullNameInput.focus();
+        return;
+      }
+
+      if (!attendance) {
+        showError('Please select whether you will be attending.');
+        return;
+      }
+
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL === 'PASTE_YOUR_GAS_WEB_APP_URL_HERE') {
+        showError('RSVP endpoint is not configured yet.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'SENDING RSVP...';
+
+      try {
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ fullName, attendance })
+        });
+
+        const result = await response.json();
+
+        if (result.status !== 'success') {
+          throw new Error(result.message || 'Unable to save RSVP.');
+        }
+
+        rsvpForm.classList.add('hidden');
+        rsvpSuccess.classList.remove('hidden');
+        successSummary.textContent =
+          attendance === 'Joyfully Accepts'
+            ? `See you on December 18, 2026, ${fullName}! 🎄✨`
+            : `Thank you for letting us know, ${fullName}. We will miss you! 💌`;
+      } catch (err) {
+        showError(err.message || 'Network error. Please try again.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'SEND MY RSVP';
+      }
+    });
+
+    resetRsvpBtn.addEventListener('click', () => {
+      rsvpForm.reset();
+      rsvpSuccess.classList.add('hidden');
+      rsvpForm.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
